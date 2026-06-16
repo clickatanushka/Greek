@@ -16,9 +16,21 @@
   --font-body: "Inter", system-ui, sans-serif;
 }
 
+/* ===== Candlelit (dark) theme ===== */
+[data-theme="candlelit"] {
+  --cream: #1c1813;
+  --sand: #262019;
+  --ink: #f3ead9;
+  --muted: #b3a890;
+  --line: #3a3127;
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+}
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+
+body { transition: background 0.3s ease, color 0.3s ease; }
 
 body {
   margin: 0;
@@ -156,34 +168,58 @@ a { color: inherit; text-decoration: none; }
 .menu-card p { color: var(--muted); margin: 0; font-size: 0.95rem; }
 
 /* ===== Events ===== */
-.events { background: var(--ink); color: var(--cream); }
-.events .eyebrow { color: #f4c27a; }
-.events .section-lede { color: rgba(250,244,234,0.7); }
+/* ===== Upcoming Events — recolourable band (try all palettes via the swatches) ===== */
+.events {
+  --ev-bg: #a8431f;        /* terracotta (default) */
+  --ev-fg: #faf4ea;
+  --ev-accent: #f4c27a;
+  background: var(--ev-bg); color: var(--ev-fg);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.events[data-palette="olive"]  { --ev-bg: #353d22; --ev-fg: #f3ead9; --ev-accent: #e0c789; }
+.events[data-palette="aegean"] { --ev-bg: #1d4a60; --ev-fg: #eaf3f6; --ev-accent: #f4c27a; }
+.events[data-palette="cream"]  { --ev-bg: #f0e6d6; --ev-fg: #2c2620; --ev-accent: #a8431f; }
+.events .eyebrow { color: var(--ev-accent); }
+.events .section-lede { color: color-mix(in srgb, var(--ev-fg) 72%, transparent); }
 .events-list { display: flex; flex-direction: column; gap: 16px; max-width: 860px; margin: 0 auto; }
 .event-card {
   display: flex; align-items: center; gap: 24px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
+  background: color-mix(in srgb, var(--ev-fg) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ev-fg) 14%, transparent);
   border-radius: var(--radius); padding: 22px 26px;
   transition: background 0.18s ease, border-color 0.18s ease;
 }
-.event-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(244,194,122,0.4); }
+.event-card:hover { background: color-mix(in srgb, var(--ev-fg) 10%, transparent); border-color: color-mix(in srgb, var(--ev-accent) 45%, transparent); }
 .event-date {
   flex-shrink: 0; width: 68px; text-align: center;
   display: flex; flex-direction: column; line-height: 1;
-  border-right: 1px solid rgba(255,255,255,0.15); padding-right: 22px;
+  border-right: 1px solid color-mix(in srgb, var(--ev-fg) 18%, transparent); padding-right: 22px;
 }
-.event-day { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; color: #f4c27a; }
-.event-month { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75rem; color: rgba(250,244,234,0.7); margin-top: 4px; }
+.event-day { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; color: var(--ev-accent); }
+.event-month { text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.75rem; color: color-mix(in srgb, var(--ev-fg) 70%, transparent); margin-top: 4px; }
 .event-body { flex: 1; }
 .event-body h3 { font-size: 1.25rem; margin: 6px 0 6px; }
-.event-body p { color: rgba(250,244,234,0.72); margin: 0; font-size: 0.95rem; }
+.event-body p { color: color-mix(in srgb, var(--ev-fg) 75%, transparent); margin: 0; font-size: 0.95rem; }
 .event-tags .tag {
   display: inline-block; font-size: 0.7rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.12em;
-  background: rgba(193,89,47,0.25); color: #f0a878;
+  background: color-mix(in srgb, var(--ev-accent) 22%, transparent); color: var(--ev-accent);
   padding: 4px 12px; border-radius: 999px;
 }
+/* Palette swatch picker */
+.palette-picker { display: flex; gap: 12px; justify-content: center; align-items: center; margin-bottom: 34px; }
+.palette-label { font-size: 0.78rem; color: color-mix(in srgb, var(--ev-fg) 70%, transparent); margin-right: 4px; }
+.swatch {
+  width: 26px; height: 26px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 2px solid color-mix(in srgb, var(--ev-fg) 35%, transparent);
+  transition: transform 0.15s ease;
+}
+.swatch:hover { transform: scale(1.15); }
+.swatch.is-active { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ev-fg) 55%, transparent); }
+.swatch-terracotta { background: #a8431f; }
+.swatch-olive { background: #353d22; }
+.swatch-aegean { background: #1d4a60; }
+.swatch-cream { background: #f0e6d6; }
 
 /* ===== Visit / Reserve ===== */
 .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
@@ -240,4 +276,85 @@ a { color: inherit; text-decoration: none; }
   .gallery { grid-template-columns: 1fr; }
   .gallery-wide, .gallery-tall { grid-column: auto; grid-row: auto; }
   .field-row, .visit-details { grid-template-columns: 1fr; }
+}
+
+/* ===== Theme toggle button ===== */
+.theme-toggle {
+  background: var(--sand); border: 1px solid var(--line);
+  width: 40px; height: 40px; border-radius: 50%;
+  cursor: pointer; font-size: 1.1rem; line-height: 1;
+  display: grid; place-items: center; transition: transform 0.18s ease;
+}
+.theme-toggle:hover { transform: rotate(-12deg) scale(1.08); }
+
+/* Cards that were hard-white need a surface variable in dark mode */
+[data-theme="candlelit"] .menu-card,
+[data-theme="candlelit"] .reserve-form { background: var(--sand); }
+[data-theme="candlelit"] .field input,
+[data-theme="candlelit"] .field select,
+[data-theme="candlelit"] .field textarea { background: #1c1813; color: var(--ink); }
+[data-theme="candlelit"] .nav-cta { background: var(--terracotta); }
+[data-theme="candlelit"] .nav-cta:hover { background: var(--terracotta-dark); }
+
+/* ===== Scroll reveal ===== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ===== Menu filters & diet tags ===== */
+.menu-filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 36px; }
+.filter-btn {
+  border: 1.5px solid var(--line); background: transparent; color: var(--muted);
+  padding: 8px 18px; border-radius: 999px; font-family: inherit; font-weight: 600;
+  font-size: 0.88rem; cursor: pointer; transition: all 0.16s ease;
+}
+.filter-btn:hover { border-color: var(--terracotta); color: var(--ink); }
+.filter-btn.is-active { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.menu-card.hidden { display: none; }
+.diet-tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.diet { font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.diet.veg { background: rgba(107,117,72,0.16); color: var(--olive); }
+.diet.spicy { background: rgba(193,89,47,0.16); color: var(--terracotta); }
+.diet.sweet { background: rgba(47,111,143,0.16); color: var(--aegean); }
+
+/* ===== Event actions / calendar button ===== */
+.event-actions { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.btn-cal {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ev-accent) 55%, transparent);
+  color: var(--ev-accent);
+  padding: 9px 16px; font-size: 0.8rem; white-space: nowrap;
+}
+.btn-cal:hover { background: color-mix(in srgb, var(--ev-accent) 14%, transparent); }
+
+/* ===== Sticky mobile reserve ===== */
+.sticky-reserve {
+  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60;
+  display: none; text-align: center; padding: 15px; border-radius: 999px;
+  background: var(--terracotta); color: #fff; font-weight: 600;
+  box-shadow: 0 10px 30px -8px rgba(193,89,47,0.6);
+}
+@media (max-width: 860px) { .sticky-reserve { display: block; } }
+
+/* ===== Lightbox ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  align-items: center; justify-content: center; flex-direction: column;
+  background: rgba(20, 16, 11, 0.92); padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8); }
+.lightbox-caption { color: #fff; margin-top: 16px; font-size: 0.95rem; }
+.lightbox-close {
+  position: absolute; top: 20px; right: 26px; background: none; border: none;
+  color: #fff; font-size: 2.4rem; line-height: 1; cursor: pointer; opacity: 0.8;
+}
+.lightbox-close:hover { opacity: 1; }
+.gallery-item { cursor: zoom-in; }
+
+@media (max-width: 860px) {
+  .event-actions { flex-direction: row; width: 100%; }
+  .event-actions .btn { flex: 1; }
 }
